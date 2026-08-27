@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="pwaGold192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#F4C430" />
+      <stop offset="50%" stopColor="#D4A017" />
+      <stop offset="100%" stopColor="#B38006" />
+    </linearGradient>
+    <linearGradient id="pwaTeal192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#48CAE4" />
+      <stop offset="50%" stopColor="#00B4D8" />
+      <stop offset="100%" stopColor="#0077B6" />
+    </linearGradient>
+    <linearGradient id="pwaGreen192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#52B788" />
+      <stop offset="50%" stopColor="#40916C" />
+      <stop offset="100%" stopColor="#2D6A4F" />
+    </linearGradient>
+  </defs>
+
+  <rect width="192" height="192" rx="48" fill="#F8FAF8" />
+  <circle cx="96" cy="96" r="78" fill="#FFFFFF" stroke="url(#pwaGold192)" stroke-width="6" />
+
+  <path
+    d="M96 26 C96 26 45 82 45 116 C45 144 68 166 96 166 C124 166 147 144 147 116 C147 82 96 26 96 26 Z"
+    fill="url(#pwaTeal192)"
+  />
+
+  <path
+    d="M96 45 C96 45 60 94 60 120 C60 140 76 156 96 156 C116 156 132 140 132 120 C132 94 96 45 96 45 Z"
+    fill="url(#pwaGreen192)"
+  />
+
+  <circle cx="96" cy="107" r="20" fill="url(#pwaGold192)" />
+  <circle cx="96" cy="107" r="9" fill="#FFFFFF" opacity="0.8" />
+</svg>

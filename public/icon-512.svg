@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="pwaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#F4C430" />
+      <stop offset="50%" stopColor="#D4A017" />
+      <stop offset="100%" stopColor="#B38006" />
+    </linearGradient>
+    <linearGradient id="pwaTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#48CAE4" />
+      <stop offset="50%" stopColor="#00B4D8" />
+      <stop offset="100%" stopColor="#0077B6" />
+    </linearGradient>
+    <linearGradient id="pwaGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#52B788" />
+      <stop offset="50%" stopColor="#40916C" />
+      <stop offset="100%" stopColor="#2D6A4F" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="128" fill="#F8FAF8" />
+
+  <!-- Outer Ring -->
+  <circle cx="256" cy="256" r="210" fill="#FFFFFF" stroke="url(#pwaGold)" stroke-width="14" />
+
+  <!-- Water Drop / Nature Leaf -->
+  <path
+    d="M256 70 C256 70 120 220 120 310 C120 385 181 445 256 445 C331 445 392 385 392 310 C392 220 256 70 256 70 Z"
+    fill="url(#pwaTeal)"
+  />
+
+  <!-- Green Inner Leaf -->
+  <path
+    d="M256 120 C256 120 160 250 160 320 C160 372 203 415 256 415 C309 415 352 372 352 320 C352 250 256 120 256 120 Z"
+    fill="url(#pwaGreen)"
+  />
+
+  <!-- Golden Sun Core -->
+  <circle cx="256" cy="285" r="55" fill="url(#pwaGold)" />
+  <circle cx="256" cy="285" r="26" fill="#FFFFFF" opacity="0.8" />
+</svg>

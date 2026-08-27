@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "CategoryItem": {
+      "title": "CategoryItem",
+      "description": "Dynamic categories for establishments with custom icons.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "label": { "type": "string", "maxLength": 100 },
+        "iconName": { "type": "string", "maxLength": 100 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "name", "label", "iconName"]
+    },
+    "Establishment": {
+      "title": "Establishment",
+      "description": "Eco-tourism and leisure establishments available for reservation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 10 },
+        "address": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "priceType": { "type": "string", "enum": ["per_person", "full_day"] },
+        "maxCapacity": { "type": "number" },
+        "whatsappNumber": { "type": "string", "maxLength": 50 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "name", "category", "city", "state", "priceType", "maxCapacity", "active"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Customer booking requests and confirmed reservations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "establishmentId": { "type": "string", "maxLength": 128 },
+        "establishmentName": { "type": "string", "maxLength": 200 },
+        "customerName": { "type": "string", "maxLength": 200 },
+        "customerPhone": { "type": "string", "maxLength": 50 },
+        "date": { "type": "string", "maxLength": 20 },
+        "totalGuests": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "pixKey": { "type": "string", "maxLength": 200 },
+        "pixKeyType": { "type": "string", "maxLength": 50 },
+        "pixName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "establishmentId", "customerName", "customerPhone", "date", "totalGuests", "totalAmount", "pixKey", "pixKeyType", "pixName", "status"]
+    },
+    "Availability": {
+      "title": "Availability",
+      "description": "Date-based capacity and blocking state for an establishment.",
+      "type": "object",
+      "properties": {
+        "establishmentId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "totalCapacity": { "type": "number" },
+        "bookedCapacity": { "type": "number" },
+        "isBlocked": { "type": "boolean" }
+      },
+      "required": ["establishmentId", "date", "totalCapacity", "bookedCapacity", "isBlocked"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryItem" },
+      "description": "Categories of attractions and establishments configured by admin."
+    },
+    "/establishments/{establishmentId}": {
+      "schema": { "$ref": "#/entities/Establishment" },
+      "description": "Public directory of eco-tourism establishments managed by admins."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Reservations submitted by clients and managed by admins."
+    },
+    "/availability/{availabilityId}": {
+      "schema": { "$ref": "#/entities/Availability" },
+      "description": "Availability records tracking capacity and calendar blockages."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/Establishment" },
+      "description": "Admin user roles and profiles."
+    }
+  }
+}
